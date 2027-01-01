@@ -1,0 +1,730 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.branch-dashboard {
+  min-height: 100vh;
+  display: flex;
+  background: #f5f7fb;
+}
+
+/* SIDEBAR */
+
+.branch-sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 19px;
+  background: #101b32;
+  color: #fff;
+}
+
+.branch-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 5px 30px;
+}
+
+.branch-brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #2563eb;
+  color: #fff;
+}
+
+.branch-brand h2 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.branch-brand span {
+  display: block;
+  margin-top: 4px;
+  color: #93a4c2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.branch-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  background: rgba(255,255,255,.055);
+}
+
+.branch-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.branch-profile h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.branch-profile p {
+  margin: 5px 0 0;
+  color: #9aabc6;
+  font-size: 11px;
+}
+
+.branch-nav-label {
+  margin: 34px 10px 12px;
+  color: #7385a5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.branch-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.branch-navigation button,
+.branch-sidebar-bottom button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #aab8d0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.branch-navigation button:hover,
+.branch-sidebar-bottom button:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+.branch-navigation button.active {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(37,99,235,.25);
+}
+
+.branch-sidebar-bottom {
+  margin-top: auto;
+}
+
+/* MAIN AREA */
+
+.branch-main {
+  width: calc(100% - 265px);
+  min-height: 100vh;
+  margin-left: 265px;
+}
+
+.branch-header {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  border-bottom: 1px solid #e8edf4;
+  background: #fff;
+}
+
+.branch-header > div {
+  margin-right: auto;
+}
+
+.branch-header p {
+  margin: 0 0 5px;
+  color: #8994a7;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.branch-header h2 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #18243b;
+}
+
+.branch-notification,
+.branch-menu-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fff;
+  color: #53627b;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.branch-notification:hover,
+.branch-menu-button:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.branch-menu-button {
+  display: none;
+  margin-right: 15px;
+}
+
+.branch-content {
+  max-width: 1500px;
+  margin: auto;
+  padding: 34px 38px 55px;
+}
+
+/* WELCOME SECTION */
+
+.branch-welcome {
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 32px 35px;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #142b50, #1e4c89);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(20,43,80,.12);
+}
+
+.branch-welcome span {
+  color: #a9caff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.branch-welcome h1 {
+  margin: 10px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 31px;
+  font-weight: 800;
+}
+
+.branch-welcome p {
+  max-width: 560px;
+  margin: 7px 0;
+  color: #d5e3f8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.branch-welcome button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.branch-welcome button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(0,0,0,.15);
+}
+
+/* STATISTICS */
+
+.branch-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin: 25px 0;
+}
+
+.branch-stat-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e9edf4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(20,35,60,.025);
+}
+
+.branch-stat-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin-bottom: 17px;
+}
+
+.branch-stat-icon.blue {
+  background: #e8f1ff;
+  color: #2563eb;
+}
+
+.branch-stat-icon.green {
+  background: #e3f8ed;
+  color: #15965a;
+}
+
+.branch-stat-icon.orange {
+  background: #fff2df;
+  color: #e58a18;
+}
+
+.branch-stat-icon.purple {
+  background: #f0eaff;
+  color: #8056d8;
+}
+
+.branch-stat-card p {
+  margin: 0;
+  color: #68758b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.branch-stat-card h2 {
+  margin: 10px 0 5px;
+  color: #18243b;
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.branch-stat-card span {
+  color: #98a2b3;
+  font-size: 10px;
+}
+
+/* CONTENT CARDS */
+
+.branch-section-card {
+  padding: 28px;
+  border: 1px solid #e9edf4;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(20,35,60,.025);
+}
+
+.branch-section-card h1,
+.branch-section-card h2 {
+  font-family: 'Manrope', sans-serif;
+  color: #19263e;
+}
+
+.branch-section-card h1 {
+  margin: 9px 0;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.branch-section-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.branch-section-card > p {
+  color: #8490a3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.branch-section-heading {
+  padding-bottom: 23px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.branch-section-heading span,
+.branch-section-card > span {
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.branch-section-heading p {
+  margin: 7px 0 0;
+  color: #8290a4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* QUICK ACTIONS */
+
+.branch-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 13px;
+  padding: 17px;
+  border: 1px solid #e9edf4;
+  border-radius: 11px;
+  background: #fff;
+  color: #2563eb;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.branch-action:hover {
+  border-color: #bfdbfe;
+  background: #f7faff;
+  transform: translateX(3px);
+}
+
+.branch-action span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.branch-action strong {
+  color: #26344b;
+  font-size: 13px;
+}
+
+.branch-action small {
+  color: #8995a7;
+  font-size: 11px;
+}
+
+/* FORM */
+
+.branch-submission-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.branch-submission-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #34425a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.branch-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.branch-submission-form input,
+.branch-submission-form select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #26344b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition: .2s ease;
+}
+
+.branch-submission-form input::placeholder {
+  color: #a6afbd;
+}
+
+.branch-submission-form input:focus,
+.branch-submission-form select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.1);
+}
+
+.branch-submission-form input[readonly] {
+  background: #f1f5f9;
+  color: #1d4ed8;
+  font-weight: 800;
+  cursor: default;
+}
+
+.branch-submission-form input[type="file"] {
+  min-height: auto;
+  padding: 12px;
+  background: #f8faff;
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.branch-submission-form small {
+  color: #8b97a9;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.branch-submit-button {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 7px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.branch-submit-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(37,99,235,.2);
+}
+
+.branch-submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* TABLES */
+
+.branch-section-card table {
+  min-width: 650px;
+  font-size: 12px;
+}
+
+.branch-section-card th {
+  padding: 14px 12px !important;
+  border-bottom: 1px solid #e9edf4;
+  background: #f8faff;
+  color: #738096;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+
+.branch-section-card td {
+  border-bottom: 1px solid #edf0f5;
+  color: #46536a;
+  vertical-align: middle;
+}
+
+.branch-section-card tbody tr:hover {
+  background: #fafcff;
+}
+
+.branch-section-card td button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.branch-section-card td button:hover {
+  background: #dbeafe;
+}
+
+.branch-section-card td a {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+
+.branch-empty-state {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  color: #9aa6b7;
+  text-align: center;
+}
+
+.branch-empty-state h3 {
+  margin: 13px 0 5px;
+  color: #34425a;
+  font-size: 15px;
+}
+
+.branch-empty-state p {
+  color: #96a0af;
+  font-size: 12px;
+}
+
+.branch-empty-state button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .branch-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .branch-content {
+    padding: 25px;
+  }
+
+  .branch-header {
+    padding: 0 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .branch-sidebar {
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+
+  .branch-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .branch-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .branch-menu-button {
+    display: grid;
+  }
+
+  .branch-header {
+    height: 75px;
+    padding: 0 17px;
+  }
+
+  .branch-header h2 {
+    font-size: 15px;
+  }
+
+  .branch-content {
+    padding: 18px 14px 35px;
+  }
+
+  .branch-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .branch-welcome h1 {
+    font-size: 25px;
+  }
+
+  .branch-welcome button {
+    width: 100%;
+  }
+
+  .branch-section-card {
+    padding: 20px 15px;
+  }
+
+  .branch-form-row {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .branch-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-stat-card {
+    padding: 18px;
+  }
+
+  .branch-header p {
+    font-size: 8px;
+  }
+
+  .branch-header h2 {
+    font-size: 13px;
+  }
+
+  .branch-section-card h1 {
+    font-size: 21px;
+  }
+}

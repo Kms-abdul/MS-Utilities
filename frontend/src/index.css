@@ -1,0 +1,61 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+
+  --primary: #14243B;
+  --primary-light: #1E3554;
+  --accent: #2563EB;
+  --background: #F5F7FB;
+  --surface: #FFFFFF;
+  --text-primary: #172033;
+  --text-secondary: #718096;
+  --border: #E5EAF1;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
