@@ -198,7 +198,7 @@ function formatCurrency(value) {
   })
 }
 
-function AdminDashboard() {
+function AdminDashboard({ isSuperAdmin = false }) {
   const [activeTab, setActiveTab] = useState('Overview')
   const [menuOpen, setMenuOpen] = useState(false)
   const [search, setSearch] = useState('')

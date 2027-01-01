@@ -83,12 +83,12 @@ def initialize_role_data():
                 "REFERENCES roles(id)"
             )
 
-        standard_roles = [
-            ("admin", "Admin"),
-            ("branch", "Branch Accountant"),
-            ("verifier", "Verifier"),
-            ("payment", "Payment Initiator"),
-        ]
+        standard_roles = [("superadmin", "SuperAdmin"),
+        ("admin", "Admin"),
+        ("branch", "Branch Accountant"),
+        ("verifier", "Verifier"),
+        ("payment", "Payment Initiator"),
+    ]
 
         for code, name in standard_roles:
             connection.execute(
@@ -266,15 +266,18 @@ def get_current_user(
 
 def require_roles(*allowed_roles):
     def role_dependency(current_user=Depends(get_current_user)):
+        if current_user.role == "superadmin" and "admin" in allowed_roles:
+            return current_user
+
         if current_user.role not in allowed_roles:
             raise HTTPException(
                 403,
                 "You do not have permission to perform this action."
             )
+
         return current_user
 
     return role_dependency
-
 
 def verify_branch_access(user, branch):
     if user.role == "admin":

@@ -105,35 +105,35 @@ function App() {
   // ==========================================
 
   if (authenticatedRole) {
-    switch (authenticatedRole) {
-      case 'admin':
-        return <AdminDashboard />
+  switch (authenticatedRole) {
+    case 'superadmin':
+      return <AdminDashboard isSuperAdmin={true} />
 
-      case 'branch':
-        return <BranchDashboard />
+    case 'admin':
+      return <AdminDashboard isSuperAdmin={false} />
 
-      case 'verifier':
-        return <VerifierDashboard />
+    case 'branch':
+      return <BranchDashboard />
 
-      case 'payment':
-        return <PaymentInitiatorDashboard />
+    case 'verifier':
+      return <VerifierDashboard />
 
-      default:
-        sessionStorage.removeItem('ms_utilities_token')
-        sessionStorage.removeItem('ms_utilities_user')
-        return (
-          <main className="login-page">
-            <div className="login-container">
-              <h2>Access unavailable</h2>
-              <p>
-                Your account role does not have an assigned dashboard.
-                Please contact the system administrator.
-              </p>
-            </div>
-          </main>
-        )
-    }
+    case 'payment':
+      return <PaymentInitiatorDashboard />
+
+    default:
+      sessionStorage.removeItem('ms_utilities_token')
+      sessionStorage.removeItem('ms_utilities_user')
+      return (
+        <main className="login-page">
+          <div className="login-container">
+            <h2>Access unavailable</h2>
+            <p>Your account role does not have an assigned dashboard.</p>
+          </div>
+        </main>
+      )
   }
+}
 
   // ==========================================
   // LOGIN PAGE
