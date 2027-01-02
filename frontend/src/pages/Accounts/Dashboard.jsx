@@ -360,19 +360,7 @@ function AccountsDashboard() {
     <div className="accounts-dashboard">
 
       <aside className={`accounts-sidebar ${sidebarOpen ? 'open' : ''}`}>
-
-        <div className="accounts-brand">
-          <div className="accounts-brand-icon">
-            <IndianRupee size={23} />
-          </div>
-
-          <div>
-            <h2>MS UTILITIES</h2>
-            <span>FINANCE PORTAL</span>
-          </div>
-        </div>
-
-        <div className="accounts-user">
+<div className="accounts-user">
           <div className="accounts-avatar">AF</div>
           <div>
             <h3>Accounts & Finance</h3>

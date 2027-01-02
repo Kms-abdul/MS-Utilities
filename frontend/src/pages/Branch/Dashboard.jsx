@@ -566,18 +566,7 @@ function BranchDashboard() {
   return (
     <div className="branch-dashboard">
       <aside className={`branch-sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="branch-brand">
-          <div className="branch-brand-icon">
-            <Building2 size={23} />
-          </div>
-
-          <div>
-            <h2>MS UTILITIES</h2>
-            <span>BRANCH ACCOUNTANT</span>
-          </div>
-        </div>
-
-        <div className="branch-profile">
+<div className="branch-profile">
           <div className="branch-avatar">MS</div>
 
           <div>

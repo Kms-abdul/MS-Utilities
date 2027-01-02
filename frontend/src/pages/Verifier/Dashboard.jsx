@@ -514,11 +514,6 @@ export default function VerifierDashboard() {
     <div className="verifier-dashboard">
       <aside className={`verifier-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="verifier-brand">
-          <div className="verifier-brand-mark">MS</div>
-          <div>
-            <h2>MS UTILITIES</h2>
-            <span>TRACK MANAGEMENT</span>
-          </div>
 
           <button
             className="verifier-mobile-close"

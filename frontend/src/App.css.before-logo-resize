@@ -1,0 +1,412 @@
+﻿
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+}
+
+/* BRAND SECTION */
+
+.brand-section {
+  background: #14243b;
+  color: white;
+  padding: 48px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.logo-icon {
+  width: 49px;
+  height: 49px;
+  background: #2563eb;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-logo h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+.brand-logo span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aabbd2;
+  margin-top: 4px;
+}
+
+.brand-heading {
+  margin-top: 105px;
+  max-width: 560px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #9bb8e5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.brand-heading h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.14;
+  letter-spacing: -2.5px;
+  margin: 25px 0;
+  font-weight: 800;
+}
+
+.brand-heading h1 span {
+  color: #70a5ff;
+}
+
+.brand-heading p {
+  max-width: 420px;
+  color: #b4c1d2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.brand-stats {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin-top: 65px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #82aaff;
+}
+
+.stat-item strong {
+  display: block;
+  color: white;
+  font-size: 17px;
+}
+
+.stat-item span {
+  display: block;
+  font-size: 11px;
+  color: #aabbd2;
+  margin-top: 5px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 38px;
+  background: #40516a;
+}
+
+.brand-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  color: #8194af;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.decorative-circle {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle-one {
+  width: 420px;
+  height: 420px;
+  right: -180px;
+  top: 90px;
+}
+
+.circle-two {
+  width: 280px;
+  height: 280px;
+  right: -110px;
+  top: 160px;
+}
+
+/* LOGIN SECTION */
+
+.form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+  background: #ffffff;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+}
+
+.mobile-logo {
+  display: none;
+}
+
+.welcome-label {
+  font-size: 11px;
+  color: #2563eb;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.welcome-text h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  color: #14243b;
+  margin-top: 13px;
+  letter-spacing: -1px;
+}
+
+.welcome-text p {
+  color: #7b8798;
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.login-container form {
+  margin-top: 38px;
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #27364b;
+  margin-bottom: 10px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 53px;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  padding: 0 15px;
+  color: #8996a8;
+  transition: 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.09);
+}
+
+.input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #172033;
+}
+
+.input-wrapper input::placeholder {
+  color: #aab3c0;
+}
+
+.password-toggle {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #8996a8;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 7px 0 27px;
+}
+
+.secure-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.form-options a {
+  font-size: 11px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.login-button {
+  height: 54px;
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  background: #1d4ed8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: #173eaf;
+  transform: translateY(-1px);
+}
+
+.login-message {
+  margin-top: 15px;
+  padding: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.access-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #f5f8fc;
+  border: 1px solid #e8edf5;
+  padding: 17px;
+  border-radius: 10px;
+  margin-top: 38px;
+}
+
+.access-icon {
+  color: #2563eb;
+}
+
+.access-info strong {
+  font-size: 12px;
+  color: #27364b;
+}
+
+.access-info p {
+  color: #7b8798;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+.login-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 65px;
+  font-size: 10px;
+  color: #9aa5b4;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-section {
+    display: none;
+  }
+
+  .form-section {
+    min-height: 100vh;
+    padding: 30px 22px;
+  }
+
+  .mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #14243b;
+    font-weight: 800;
+    margin-bottom: 65px;
+  }
+
+  .mobile-logo svg {
+    color: #2563eb;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-text h2 {
+    font-size: 25px;
+  }
+
+  .login-footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+/* MS EDUCATION ACADEMY LOGIN LOGO */
+.academy-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 28px;
+}
+
+.academy-logo img {
+  display: block;
+  width: 145px;
+  height: 100px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .academy-logo {
+    margin-bottom: 24px;
+  }
+
+  .academy-logo img {
+    width: 135px;
+    height: 90px;
+  }
+}

@@ -2344,14 +2344,6 @@ function AdminDashboard({ isSuperAdmin = false }) {
     <div className="admin-dashboard">
       <aside className={`admin-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="sidebar-logo">
-            <Landmark size={25} />
-          </div>
-
-          <div>
-            <h2>MS UTILITIES</h2>
-            <span>TRACK MANAGEMENT</span>
-          </div>
 
           <button
             className="close-sidebar"

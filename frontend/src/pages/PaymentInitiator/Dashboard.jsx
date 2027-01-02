@@ -745,12 +745,6 @@ export default function PaymentInitiatorDashboard() {
     <div className="payment-dashboard">
       <aside className={`payment-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="payment-brand">
-          <div className="payment-brand-mark">MS</div>
-
-          <div>
-            <h2>MS UTILITIES</h2>
-            <span>TRACK MANAGEMENT</span>
-          </div>
 
           <button
             className="payment-mobile-close"

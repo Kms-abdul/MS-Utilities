@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 
 import AdminDashboard from './pages/Admin/Dashboard.jsx'
@@ -7,15 +6,18 @@ import VerifierDashboard from './pages/Verifier/Dashboard.jsx'
 import PaymentInitiatorDashboard from './pages/PaymentInitiator/Dashboard.jsx'
 
 import {
-  Building2,
-  ShieldCheck,
-  LockKeyhole,
   Mail,
+  LockKeyhole,
   Eye,
   EyeOff,
   ArrowRight,
-  FileCheck2,
-  Landmark
+  ShieldCheck,
+  Zap,
+  Droplets,
+  UploadCloud,
+  FileText,
+  CheckCircle2,
+  UserRound
 } from 'lucide-react'
 
 import './App.css'
@@ -27,13 +29,8 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [authenticatedRole, setAuthenticatedRole] = useState(null)
-
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-
-  // ==========================================
-  // LOGIN - ROLE IDENTIFIED BY BACKEND
-  // ==========================================
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -68,18 +65,9 @@ function App() {
         throw new Error('Invalid login response from server.')
       }
 
-      // Store authenticated session.
-      sessionStorage.setItem(
-        'ms_utilities_token',
-        data.access_token
-      )
+      sessionStorage.setItem('ms_utilities_token', data.access_token)
+      sessionStorage.setItem('ms_utilities_user', JSON.stringify(data.user))
 
-      sessionStorage.setItem(
-        'ms_utilities_user',
-        JSON.stringify(data.user)
-      )
-
-      // Backend determines the user's role.
       setAuthenticatedRole(actualRole)
 
     } catch (err) {
@@ -90,147 +78,169 @@ function App() {
           'Cannot connect to the server. Please make sure FastAPI is running.'
         )
       } else {
-        setError(
-          err.message || 'Something went wrong. Please try again.'
-        )
+        setError(err.message || 'Something went wrong. Please try again.')
       }
     } finally {
       setLoading(false)
     }
   }
 
-  // ==========================================
-  // DASHBOARD NAVIGATION
-  // Based on authenticated database role
-  // ==========================================
-
   if (authenticatedRole) {
-  switch (authenticatedRole) {
-    case 'superadmin':
-      return <AdminDashboard isSuperAdmin={true} />
+    switch (authenticatedRole) {
+      case 'superadmin':
+        return <AdminDashboard isSuperAdmin={true} />
 
-    case 'admin':
-      return <AdminDashboard isSuperAdmin={false} />
+      case 'admin':
+        return <AdminDashboard isSuperAdmin={false} />
 
-    case 'branch':
-      return <BranchDashboard />
+      case 'branch':
+        return <BranchDashboard />
 
-    case 'verifier':
-      return <VerifierDashboard />
+      case 'verifier':
+        return <VerifierDashboard />
 
-    case 'payment':
-      return <PaymentInitiatorDashboard />
+      case 'payment':
+        return <PaymentInitiatorDashboard />
 
-    default:
-      sessionStorage.removeItem('ms_utilities_token')
-      sessionStorage.removeItem('ms_utilities_user')
-      return (
-        <main className="login-page">
-          <div className="login-container">
-            <h2>Access unavailable</h2>
-            <p>Your account role does not have an assigned dashboard.</p>
-          </div>
-        </main>
-      )
+      default:
+        sessionStorage.removeItem('ms_utilities_token')
+        sessionStorage.removeItem('ms_utilities_user')
+
+        return (
+          <main className="login-page">
+            <div className="login-container">
+              <h2>Access unavailable</h2>
+              <p>Your account role does not have an assigned dashboard.</p>
+            </div>
+          </main>
+        )
+    }
   }
-}
-
-  // ==========================================
-  // LOGIN PAGE
-  // ==========================================
 
   return (
     <main className="login-page">
 
-      {/* LEFT BRAND SECTION */}
+      {/* LEFT INFORMATION PANEL */}
       <section className="brand-section">
-        <div className="brand-content">
+<div className="brand-heading">
 
-          <div className="brand-logo">
-            <div className="logo-icon">
-              <Landmark size={27} />
-            </div>
+          <div className="green-accent"></div>
 
-            <div>
-              <h2>MS UTILITIES</h2>
-              <span>TRACK MANAGEMENT SYSTEM</span>
+          <h1>
+            Utilities Bills <span>Management</span>
+          </h1>
+
+          <p>
+            Upload bills from branches, get verified and approved at CO.
+          </p>
+
+          <div className="blue-accent"></div>
+
+        </div>
+
+        {/* ONLY ELECTRICITY AND WATER */}
+        <div className="utility-types">
+
+          <div className="utility-card electricity-card">
+            <div className="utility-icon electricity-icon">
+              <Zap size={34} fill="currentColor" />
             </div>
+            <strong>Electricity</strong>
           </div>
 
-          <div className="brand-heading">
-            <span className="eyebrow">
-              <span className="live-dot"></span>
-              CENTRALIZED MANAGEMENT PORTAL
-            </span>
-
-            <h1>
-              Managing<br />
-              Utilities.<br />
-              <span>Connecting</span><br />
-              Branches.
-            </h1>
-
-            <p>
-              A unified platform for managing utility bills,
-              financial documents and monthly submissions
-              across all MS School branches.
-            </p>
+          <div className="utility-card water-card">
+            <div className="utility-icon water-icon">
+              <Droplets size={34} fill="currentColor" />
+            </div>
+            <strong>Water</strong>
           </div>
 
-          <div className="brand-stats">
+        </div>
 
-            <div className="stat-item">
-              <Building2 size={21} />
+        {/* CUSTOM BILL MANAGEMENT ILLUSTRATION */}
+        <div className="utility-illustration">
 
-              <div>
-                <strong>60</strong>
-                <span>School Branches</span>
+          <div className="illustration-glow"></div>
+
+          <div className="illustration-laptop">
+
+            <div className="laptop-top">
+              <div className="laptop-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div className="laptop-screen">
+
+                <div className="screen-sidebar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div className="screen-content">
+                  <div className="upload-circle">
+                    <UploadCloud size={55} strokeWidth={1.8} />
+                  </div>
+
+                  <strong>Upload Bill</strong>
+
+                  <div className="upload-progress">
+                    <span></span>
+                  </div>
+                </div>
+
               </div>
             </div>
 
-            <div className="stat-divider"></div>
-
-            <div className="stat-item">
-              <FileCheck2 size={21} />
-
-              <div>
-                <strong>One Platform</strong>
-                <span>Centralized Records</span>
-              </div>
-            </div>
+            <div className="laptop-base"></div>
 
           </div>
 
-          <div className="decorative-circle circle-one"></div>
-          <div className="decorative-circle circle-two"></div>
+          <div className="illustration-bill">
+            <div className="bill-heading">
+              <FileText size={24} />
+              <strong>BILL</strong>
+            </div>
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+            <div className="bill-approved">
+              <CheckCircle2 size={30} fill="#16b65b" color="#ffffff" />
+            </div>
+          </div>
 
         </div>
 
         <div className="brand-footer">
           <span>MS SCHOOLS</span>
+          <span className="footer-divider">|</span>
           <span>UTILITY MANAGEMENT SYSTEM</span>
         </div>
+
       </section>
 
-      {/* RIGHT LOGIN SECTION */}
+      {/* RIGHT LOGIN PANEL */}
       <section className="form-section">
+
         <div className="login-container">
 
-          <div className="mobile-logo">
-            <Landmark size={26} />
-            <span>MS UTILITIES Track</span>
+          <div className="academy-logo">
+            <img
+              src="/image.webp"
+              alt="MS Education Academy"
+            />
           </div>
 
           <div className="welcome-text">
-            <span className="welcome-label">
-              SECURE ACCOUNT ACCESS
-            </span>
-
-            <h2>Sign in to your account</h2>
+            <h2>Sign In</h2>
 
             <p>
-              Enter your credentials to access your assigned
-              management dashboard.
+              Access the Utilities Management System
             </p>
           </div>
 
@@ -238,10 +248,14 @@ function App() {
 
             {/* EMAIL */}
             <div className="input-group">
-              <label htmlFor="email">Email Address</label>
+
+              <label htmlFor="email">
+                <UserRound size={17} />
+                Email Address
+              </label>
 
               <div className="input-wrapper">
-                <Mail size={19} />
+                <Mail size={20} />
 
                 <input
                   id="email"
@@ -253,14 +267,19 @@ function App() {
                   required
                 />
               </div>
+
             </div>
 
             {/* PASSWORD */}
             <div className="input-group">
-              <label htmlFor="password">Password</label>
+
+              <label htmlFor="password">
+                <LockKeyhole size={17} />
+                Password
+              </label>
 
               <div className="input-wrapper">
-                <LockKeyhole size={19} />
+                <LockKeyhole size={20} />
 
                 <input
                   id="password"
@@ -279,56 +298,45 @@ function App() {
                   aria-label="Toggle password visibility"
                 >
                   {showPassword
-                    ? <EyeOff size={19} />
-                    : <Eye size={19} />}
+                    ? <EyeOff size={20} />
+                    : <Eye size={20} />}
                 </button>
               </div>
+
             </div>
 
-            {/* ERROR MESSAGE */}
+            {/* ERROR */}
             {error && (
-              <div
-                className="login-error"
-                role="alert"
-                style={{
-                  color: '#dc2626',
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  padding: '12px 14px',
-                  borderRadius: '8px',
-                  fontSize: '13px',
-                  marginBottom: '16px'
-                }}
-              >
+              <div className="login-error" role="alert">
                 {error}
               </div>
             )}
 
-            {/* SECURITY INFORMATION */}
             <div className="form-options">
               <span className="secure-label">
-                <ShieldCheck size={16} />
+                <ShieldCheck size={17} />
                 Secure access
               </span>
             </div>
 
-            {/* SIGN IN */}
+            {/* LOGIN */}
             <button
               type="submit"
               className="login-button"
               disabled={loading}
             >
-              {loading ? 'Authenticating...' : 'Sign In'}
+              {loading ? 'Authenticating...' : 'Login'}
 
-              {!loading && <ArrowRight size={19} />}
+              {!loading && <ArrowRight size={22} />}
             </button>
 
           </form>
 
-          {/* ACCESS INFORMATION */}
+          {/* AUTHORIZED ACCESS */}
           <div className="access-info">
+
             <div className="access-icon">
-              <ShieldCheck size={21} />
+              <ShieldCheck size={29} />
             </div>
 
             <div>
@@ -339,14 +347,15 @@ function App() {
                 by the system administrator.
               </p>
             </div>
+
           </div>
 
           <div className="login-footer">
-            <span>© 2026 MS UTILITIES Track</span>
-            <span>All rights reserved.</span>
+            <span>© 2026 MS UTILITIES Track. All rights reserved.</span>
           </div>
 
         </div>
+
       </section>
 
     </main>
