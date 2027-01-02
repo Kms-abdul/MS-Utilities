@@ -728,3 +728,14 @@
     font-size: 21px;
   }
 }
+
+/* MS EDUCATION ACADEMY SIDEBAR LOGO */
+.academy-sidebar-logo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: 58px;
+    object-fit: contain;
+    object-position: left center;
+    flex-shrink: 0;
+}

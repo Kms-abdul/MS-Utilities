@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useMemo, useState } from 'react'
 import {
   LayoutDashboard,
@@ -151,7 +151,7 @@ const parseBackendTimestamp = (value) => {
 const formatDate = (value) => {
   const date = parseBackendTimestamp(value)
 
-  if (!date) return '—'
+  if (!date) return 'â€”'
 
   return new Intl.DateTimeFormat('en-IN', {
     timeZone: INDIA_TIME_ZONE,
@@ -164,7 +164,7 @@ const formatDate = (value) => {
 const formatDateTime = (value) => {
   const date = parseBackendTimestamp(value)
 
-  if (!date) return '—'
+  if (!date) return 'â€”'
 
   return `${new Intl.DateTimeFormat('en-IN', {
     timeZone: INDIA_TIME_ZONE,
@@ -188,7 +188,7 @@ const normalizeSubmission = (item) => ({
   utilityType: item.utility_type || 'Electricity',
   month: formatMonth(item.month),
   year: item.year,
-  uscNumber: item.usc_number || '—',
+  uscNumber: item.usc_number || 'â€”',
   previousReading: item.previous_reading,
   currentReading: item.current_reading,
   totalUnits: item.total_units,
@@ -515,7 +515,12 @@ export default function VerifierDashboard() {
       <aside className={`verifier-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="verifier-brand">
 
-          <button
+                    <img
+            src="/image.webp"
+            alt="MS Education Academy"
+            className="academy-sidebar-logo"
+          />
+<button
             className="verifier-mobile-close"
             onClick={() => setSidebarOpen(false)}
           >
@@ -727,7 +732,7 @@ export default function VerifierDashboard() {
 
                     <Detail
                       label="Number of days"
-                      value={`${selectedSubmission.numberOfDays ?? '—'} days`}
+                      value={`${selectedSubmission.numberOfDays ?? 'â€”'} days`}
                     />
                   </div>
 
@@ -1241,7 +1246,7 @@ function Detail({ label, value }) {
   return (
     <div className="verifier-detail-item">
       <span>{label}</span>
-      <strong>{value ?? '—'}</strong>
+      <strong>{value ?? 'â€”'}</strong>
     </div>
   )
 }
@@ -1263,3 +1268,4 @@ function StatCard({ icon: Icon, label, value, color }) {
 function ShieldCheckIcon() {
   return <CheckCircle2 size={20} />
 }
+

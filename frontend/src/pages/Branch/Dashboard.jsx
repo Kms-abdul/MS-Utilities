@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect, useCallback } from 'react'
 
 import {
@@ -689,7 +689,7 @@ function BranchDashboard() {
                     <>
                       <p>
                         <strong>{branch.branch_name}</strong>
-                        {' Â· '}
+                        {' Ã‚Â· '}
                         {branch.location || 'Location not configured'}
                       </p>
 
@@ -1030,7 +1030,7 @@ function BranchDashboard() {
                 </label>
 
                 <label>
-                  Total Due Amount (₹)
+                  Total Due Amount (â‚¹)
                   <input
                     type="number"
                     name="totalDueAmount"
@@ -1370,4 +1370,5 @@ function BranchDashboard() {
 }
 
 export default BranchDashboard
+
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   LayoutDashboard,
@@ -38,7 +38,7 @@ const API_BASE = import.meta.env.VITE_API_URL || `http://${window.location.hostn
 const INDIA_TIME_ZONE = 'Asia/Kolkata'
 
 // ==========================================
-// DATE AND TIME HANDLING — IST
+// DATE AND TIME HANDLING â€” IST
 // ==========================================
 
 // Backend timestamps are stored in UTC.
@@ -97,11 +97,11 @@ const formatDate = (date) => {
 
 // Full date and time display in IST.
 const formatDateTime = (date) => {
-  if (!date) return '—'
+  if (!date) return 'â€”'
 
   const parsed = parseBackendTimestamp(date)
 
-  if (!parsed) return '—'
+  if (!parsed) return 'â€”'
 
   return parsed.toLocaleString('en-IN', {
     timeZone: INDIA_TIME_ZONE,
@@ -184,10 +184,10 @@ function normalizePayment(submission) {
     id: submission.id,
     code: submission.submission_code || `SUB-${submission.id}`,
     branch: submission.branch_name || 'Unknown Branch',
-    utilityType: submission.utility_type || '—',
-    month: submission.month || '—',
+    utilityType: submission.utility_type || 'â€”',
+    month: submission.month || 'â€”',
     year: submission.year || '',
-    uscNumber: submission.usc_number || '—',
+    uscNumber: submission.usc_number || 'â€”',
     totalUnits: submission.total_units ?? null,
 
     totalDueAmount: Number(
@@ -746,7 +746,12 @@ export default function PaymentInitiatorDashboard() {
       <aside className={`payment-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="payment-brand">
 
-          <button
+                    <img
+            src="/image.webp"
+            alt="MS Education Academy"
+            className="academy-sidebar-logo"
+          />
+<button
             className="payment-mobile-close"
             onClick={() => setSidebarOpen(false)}
           >
@@ -844,7 +849,7 @@ export default function PaymentInitiatorDashboard() {
           <div className="payment-header-right">
             <div className="payment-date">
               <CalendarDays size={16} />
-              <span>Payment Workspace · IST</span>
+              <span>Payment Workspace Â· IST</span>
             </div>
 
             <button
@@ -954,7 +959,7 @@ export default function PaymentInitiatorDashboard() {
 
                     <Detail
                       label="Approved date"
-                      value={selectedPayment.approvedDate || '—'}
+                      value={selectedPayment.approvedDate || 'â€”'}
                     />
                   </div>
 
@@ -1297,9 +1302,9 @@ export default function PaymentInitiatorDashboard() {
                     <strong>Payment completed</strong>
 
                     <p>
-                      Paid on {selectedPayment.paidDate || '—'}.
+                      Paid on {selectedPayment.paidDate || 'â€”'}.
                       Transaction reference: {
-                        selectedPayment.transactionReference || '—'
+                        selectedPayment.transactionReference || 'â€”'
                       }
                     </p>
 
@@ -1480,7 +1485,7 @@ export default function PaymentInitiatorDashboard() {
                                   </strong>
 
                                   <span className="payment-subtext">
-                                    Approved: {item.approvedDate || '—'}
+                                    Approved: {item.approvedDate || 'â€”'}
                                   </span>
                                 </td>
 
@@ -1578,7 +1583,7 @@ function Detail({ label, value }) {
   return (
     <div className="payment-detail-item">
       <span>{label}</span>
-      <strong>{value || '—'}</strong>
+      <strong>{value || 'â€”'}</strong>
     </div>
   )
 }
@@ -1612,3 +1617,4 @@ function TrackingRow({ label, date, done }) {
     </div>
   )
 }
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
@@ -2345,7 +2345,12 @@ function AdminDashboard({ isSuperAdmin = false }) {
       <aside className={`admin-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
 
-          <button
+                    <img
+            src="/image.webp"
+            alt="MS Education Academy"
+            className="academy-sidebar-logo"
+          />
+<button
             className="close-sidebar"
             onClick={() => setMenuOpen(false)}
           >
@@ -2478,4 +2483,5 @@ function AdminDashboard({ isSuperAdmin = false }) {
 }
 
 export default AdminDashboard
+
 

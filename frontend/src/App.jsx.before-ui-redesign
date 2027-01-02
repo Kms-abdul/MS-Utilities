@@ -338,14 +338,7 @@ function App() {
               <ShieldCheck size={21} />
             </div>
 
-            <div>
-              <strong>Authorized Access Only</strong>
-
-              <p>
-                Your account permissions are managed
-                by the system administrator.
-              </p>
-            </div>
+            
           </div>
 
           <div className="login-footer">

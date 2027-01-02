@@ -237,11 +237,9 @@ function App() {
           </div>
 
           <div className="welcome-text">
-            <h2>Sign In</h2>
+            
 
-            <p>
-              Access the Utilities Management System
-            </p>
+            
           </div>
 
           <form onSubmit={handleLogin}>
@@ -332,26 +330,13 @@ function App() {
 
           </form>
 
-          {/* AUTHORIZED ACCESS */}
-          <div className="access-info">
-
-            <div className="access-icon">
-              <ShieldCheck size={29} />
-            </div>
-
-            <div>
-              <strong>Authorized Access Only</strong>
-
-              <p>
-                Your account permissions are managed
-                by the system administrator.
-              </p>
-            </div>
-
-          </div>
 
           <div className="login-footer">
             <span>© 2026 MS UTILITIES Track. All rights reserved.</span>
+<div className="powered-by-de">
+  <span className="powered-by-de__text">Powered by</span>
+  <img src="/de_logo.webp" alt="DE Logo" className="powered-by-de__logo" />
+</div>
           </div>
 
         </div>
@@ -363,3 +348,4 @@ function App() {
 }
 
 export default App
+
